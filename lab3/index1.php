@@ -43,7 +43,7 @@ require_once __DIR__ . "/includes/header.php";
     </div>
 
     <div id="section-2">
-        <?php showProductTable("Danh sách Phụ kiện", $accessories); ?>
+        <?php showProductTable("Danh sách Phụ kiện", $accessories, "VNĐ", 2); ?>
     </div>
 
     <section id="section-3" class="mb-2">
