@@ -1,72 +1,63 @@
 
 <?php require_once "includes/header.php"?>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
-            <a class="navbar-brand fw-semibold" href="index1.php">Navbar scroll</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lab3Nav" aria-controls="lab3Nav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="lab3Nav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="index1.php">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#section-1">Liên kết 1</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="link2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Liên kết 2
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="link2Dropdown">
-                            <li><a class="dropdown-item" href="#section-1">Mục con 1</a></li>
-                            <li><a class="dropdown-item" href="#section-2">Mục con 2</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#section-3">Liên kết 3</a>
-                    </li>
-                </ul>
-                <form class="d-flex" role="search" onsubmit="return false;">
-                    <input class="form-control form-control-sm me-2" type="search" placeholder="Nhập..." aria-label="Search">
-                    <button class="btn btn-outline-success btn-sm" type="submit">Tìm</button>
-                </form>
-            </div>
-        </nav>
+<?php
+$siteName     = "Lập trình web 1 - PHP&MySQL - Lab 3";
+$studentName  = "Lê Quang Linh";
+$studentId    = "22123456";
+$studentEmail = "lequanlinh@example.com";
+
+require_once __DIR__ . "/functions/common.php";
+
+$laptops = [
+    ['id' => 'LT001', 'proname' => 'Dell Inspiron 15',       'quantity' => 10, 'price' => 16500000],
+    ['id' => 'LT002', 'proname' => 'HP Pavilion 14',        'quantity' => 8,  'price' => 17200000],
+    ['id' => 'LT003', 'proname' => 'Asus Vivobook 15',      'quantity' => 12, 'price' => 14800000],
+    ['id' => 'LT004', 'proname' => 'Lenovo IdeaPad Slim 5', 'quantity' => 6,  'price' => 18900000],
+    ['id' => 'LT005', 'proname' => 'Acer Aspire 5',         'quantity' => 9,  'price' => 13500000],
+    ['id' => 'LT006', 'proname' => 'MacBook Air M1',        'quantity' => 5,  'price' => 19500000],
+    ['id' => 'LT007', 'proname' => 'MSI Modern 14',         'quantity' => 7,  'price' => 15400000],
+    ['id' => 'LT008', 'proname' => 'Asus TUF Gaming F15',   'quantity' => 4,  'price' => 22800000],
+    ['id' => 'LT009', 'proname' => 'Lenovo LOQ 15',         'quantity' => 6,  'price' => 23500000],
+    ['id' => 'LT010', 'proname' => 'HP Victus 16',          'quantity' => 5,  'price' => 24200000],
+];
+
+$accessories = [
+    ['id' => 'PK001', 'proname' => 'Chuột Logitech M331',      'quantity' => 30, 'price' => 320000],
+    ['id' => 'PK002', 'proname' => 'Bàn phím DareU EK87',      'quantity' => 20, 'price' => 690000],
+    ['id' => 'PK003', 'proname' => 'Tai nghe HyperX Cloud II', 'quantity' => 15, 'price' => 1850000],
+    ['id' => 'PK004', 'proname' => 'Lót chuột cỡ lớn',         'quantity' => 40, 'price' => 120000],
+    ['id' => 'PK005', 'proname' => 'USB Kingston 64GB',        'quantity' => 25, 'price' => 190000],
+    ['id' => 'PK006', 'proname' => 'Ổ cứng SSD Samsung 1TB',   'quantity' => 12, 'price' => 2450000],
+    ['id' => 'PK007', 'proname' => 'Hub chuyển đổi Type-C',    'quantity' => 18, 'price' => 450000],
+    ['id' => 'PK008', 'proname' => 'Đế tản nhiệt laptop',      'quantity' => 16, 'price' => 280000],
+    ['id' => 'PK009', 'proname' => 'Webcam Full HD 1080p',     'quantity' => 10, 'price' => 650000],
+    ['id' => 'PK010', 'proname' => 'Balo chống sốc 15.6 inch', 'quantity' => 22, 'price' => 390000],
+];
+
+require_once __DIR__ . "/includes/header.php";
+?>
+
 <main class="p-4">
-            <section id="section-1" class="lorem-section mb-4">
-                <h2>Lorem ipsum dolor sit amet.</h2>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam id quasi voluptas saepe!
-                    Quasi repellat aliquid est dolorem quidem tenetur error ad similique, molestias non, iste
-                    exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptates facilis nobis
-                    et ducimus esse! Rerum sapiente ut asperiores laudantium, aut quia quam nisi accusamus explicabo
-                    vero numquam maxime, neque obcaecati, iusto incidunt eligendi ab voluptas eum.
-                </p>
-            </section>
+    <div id="section-1">
+        <?php showProductTable("Danh sách Laptop", $laptops); ?>
+    </div>
 
-            <section id="section-2" class="lorem-section mb-4">
-                <h2>Lorem ipsum dolor sit amet.</h2>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam id quasi voluptas saepe!
-                    Quasi repellat aliquid est dolorem quidem tenetur error ad similique, molestias non, iste
-                    exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptates facilis nobis
-                    et ducimus esse! Consequuntur voluptate voluptatum totam pariatur nostrum asperiores deserunt
-                    consectetur ipsa iste delectus! Iusto, totam hic suscipit est earum magni quisquam blanditiis.
-                </p>
-            </section>
+    <div id="section-2">
+        <?php showProductTable("Danh sách Phụ kiện", $accessories); ?>
+    </div>
 
-            <section id="section-3" class="lorem-section">
-                <h2>Lorem ipsum dolor sit amet.</h2>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam id quasi voluptas saepe!
-                    Quasi repellat aliquid est dolorem quidem tenetur error ad similique, molestias non, iste
-                    exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptates facilis nobis
-                    et ducimus esse! Eveniet numquam eum laboriosam sed tempora unde ipsum delectus mollitia sequi
-                    dolorem explicabo. Harum in minima possimus!
-                </p>
-            </section>
-        </main>
+    <section id="section-3" class="mb-2">
+        <h2 class="h4 fw-semibold mb-2">Lorem ipsum dolor sit amet.</h2>
+        <p class="small text-secondary lh-base mb-0">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam id quasi voluptas saepe!
+            Quasi repellat aliquid est dolorem quidem tenetur error ad similique, molestias non, iste
+            exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptates facilis nobis
+            et ducimus esse! Rerum sapiente ut asperiores laudantium, aut quia quam nisi accusamus explicabo
+            vero numquam maxime, neque obcaecati, iusto incidunt eligendi ab voluptas eum.
+        </p>
+    </section>
+</main>
 
- </body>
- </html>
- <?php require_once "includes/footer.php"?>
+<?php
+require_once __DIR__ . "/includes/footer.php";
+?>

@@ -18,9 +18,9 @@
                 <div class="col-md-4">
                     <h5>Thông tin sinh viên</h5>
                     <ul class="list-unstyled mb-0 text-secondary">
-                        <li>Họ tên:Le Quang Linh></li>
+                        <li>Họ tên:Le Quang Linh</li>
                         <li>MSSV: 2125110078</li>
-                        <li>Email: lequanlinh99@gmail.com></li>
+                        <li>Email: lequanlinh99@gmail.com</li>
                     </ul>
                 </div>
             </div>
