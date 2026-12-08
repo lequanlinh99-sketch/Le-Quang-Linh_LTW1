@@ -7,45 +7,62 @@ if (!class_exists('Student')) {
         public string $id;
         public string $fullname;
         public string $gender;
+        public int $birthYear;
         public string $mclass;
-        public string $email;
+        public float $html;
+        public float $css;
+        public float $php;
 
         public function __construct(
             string $id,
             string $fullname,
             string $gender,
+            int $birthYear,
             string $mclass,
-            string $email
+            float $html,
+            float $css,
+            float $php
         ) {
             $this->id = $id;
             $this->fullname = $fullname;
             $this->gender = $gender;
+            $this->birthYear = $birthYear;
             $this->mclass = $mclass;
-            $this->email = $email;
+            $this->html = $html;
+            $this->css = $css;
+            $this->php = $php;
+        }
+
+        public function getTotal(): float
+        {
+            return $this->html + $this->css + $this->php;
         }
     }
 }
 
 $students = [
-    new Student('SV001', 'Lê Quang Linh', 'Nam', 'CCQ2511A', 'linh.lq@example.com'),
-    new Student('SV002', 'Nguyễn Thị Minh Anh', 'Nữ', 'CCQ2511A', 'anh.ntm@example.com'),
-    new Student('SV003', 'Trần Hoàng Nam', 'Nam', 'CCQ2511B', 'nam.th@example.com'),
-    new Student('SV004', 'Phạm Thu Thảo', 'Nữ', 'CCQ2511B', 'thao.pt@example.com'),
-    new Student('SV005', 'Đặng Quốc Bảo', 'Nam', 'CCQ2511C', 'bao.dq@example.com'),
-    new Student('SV006', 'Võ Ngọc Lan', 'Nữ', 'CCQ2511A', 'lan.vn@example.com'),
-    new Student('SV007', 'Huỳnh Tấn Phát', 'Nam', 'CCQ2511C', 'phat.ht@example.com'),
-    new Student('SV008', 'Bùi Khánh Ly', 'Nữ', 'CCQ2511B', 'ly.bk@example.com'),
-    new Student('SV009', 'Ngô Gia Huy', 'Nam', 'CCQ2511A', 'huy.ng@example.com'),
-    new Student('SV010', 'Đỗ Phương Linh', 'Nữ', 'CCQ2511C', 'linh.dp@example.com'),
-    new Student('SV011', 'Phan Đức Anh', 'Nam', 'CCQ2511B', 'anh.pd@example.com'),
+    new Student('SV001', 'Lê Quang Linh', 'Nam', 2005, 'CCQ2511A', 8.5, 9.0, 7.5),
+    new Student('SV002', 'Nguyễn Thị Minh Anh', 'Nữ', 2004, 'CCQ2511A', 9.0, 8.0, 9.5),
+    new Student('SV003', 'Trần Hoàng Nam', 'Nam', 2005, 'CCQ2511B', 7.5, 8.0, 8.5),
+    new Student('SV004', 'Phạm Thu Thảo', 'Nữ', 2006, 'CCQ2511B', 6.5, 7.5, 8.0),
+    new Student('SV005', 'Đặng Quốc Bảo', 'Nam', 2005, 'CCQ2511C', 8.0, 8.5, 9.0),
+    new Student('SV006', 'Võ Ngọc Lan', 'Nữ', 2005, 'CCQ2511A', 8.0, 8.5, 8.0),
+    new Student('SV007', 'Huỳnh Tấn Phát', 'Nam', 2004, 'CCQ2511C', 7.0, 7.5, 8.5),
+    new Student('SV008', 'Bùi Khánh Ly', 'Nữ', 2006, 'CCQ2511B', 9.0, 9.0, 8.5),
+    new Student('SV009', 'Ngô Gia Huy', 'Nam', 2005, 'CCQ2511A', 7.5, 7.0, 8.0),
+    new Student('SV010', 'Đỗ Phương Linh', 'Nữ', 2005, 'CCQ2511C', 8.5, 8.5, 9.0),
+    new Student('SV011', 'Phan Đức Anh', 'Nam', 2004, 'CCQ2511B', 8.0, 7.5, 8.5),
 ];
 
 $allowedGenders = ['Nam', 'Nữ'];
 $allowedClasses = ['CCQ2511A', 'CCQ2511B', 'CCQ2511C'];
 
-$nameQuery = trim($_GET['fullname'] ?? '');
-$genderQuery = trim($_GET['gender'] ?? '');
-$classQuery = trim($_GET['mclass'] ?? '');
+$methodUsed = $_SERVER['REQUEST_METHOD'] === 'POST' ? 'POST' : 'GET';
+$inputSource = $methodUsed === 'POST' ? $_POST : $_GET;
+
+$nameQuery = trim($inputSource['fullname'] ?? ($inputSource['keyword'] ?? ''));
+$genderQuery = trim($inputSource['gender'] ?? '');
+$classQuery = trim($inputSource['mclass'] ?? '');
 
 $errors = [];
 
@@ -68,7 +85,8 @@ if (empty($errors)) {
     foreach ($students as $student) {
         $matchName = true;
         if ($nameQuery !== '') {
-            $matchName = mb_stripos($student->fullname, $nameQuery, 0, 'UTF-8') !== false;
+            $matchName = mb_stripos($student->fullname, $nameQuery, 0, 'UTF-8') !== false
+                || mb_stripos($student->id, $nameQuery, 0, 'UTF-8') !== false;
         }
 
         $matchGender = true;
@@ -91,7 +109,10 @@ $totalFound = count($results);
 ?>
 
 <div class="container my-4">
-    <h2 class="mb-3">Tìm kiếm sinh viên</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Danh sách sinh viên</h2>
+        <span class="badge bg-secondary">Phương thức: <?= $methodUsed ?></span>
+    </div>
 
     <?php if (!empty($errors)): ?>
         <div class="alert alert-danger" role="alert">
@@ -104,18 +125,20 @@ $totalFound = count($results);
         </div>
     <?php endif; ?>
 
-    <div class="card mb-4">
-        <div class="card-header">Điều kiện tìm kiếm</div>
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <span>Tìm kiếm sinh viên (Hỗ trợ GET & POST)</span>
+        </div>
         <div class="card-body">
-            <form action="student-seach.php" method="get" class="row g-3">
+            <form id="searchForm" action="student-seach.php" method="<?= strtolower($methodUsed) ?>" class="row g-3">
                 <div class="col-md-4">
-                    <label for="fullname" class="form-label">Họ và tên</label>
+                    <label for="fullname" class="form-label">Họ tên hoặc Mã SV</label>
                     <input
                         type="text"
                         class="form-control <?= isset($errors['fullname']) ? 'is-invalid' : '' ?>"
                         id="fullname"
                         name="fullname"
-                        placeholder="Nhập họ tên..."
+                        placeholder="Nhập ..."
                         value="<?= htmlspecialchars($nameQuery) ?>"
                     >
                     <?php if (isset($errors['fullname'])): ?>
@@ -148,54 +171,58 @@ $totalFound = count($results);
                     <?php endif; ?>
                 </div>
 
-                <div class="col-12">
-                    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit" formmethod="get" class="btn btn-outline-success">Tìm bằng GET</button>
+                    <button type="submit" formmethod="post" class="btn btn-dark">Tìm bằng POST</button>
                     <a href="student-seach.php" class="btn btn-secondary">Xóa lọc</a>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <span>Kết quả tìm kiếm</span>
-            <span class="badge bg-primary">Số lượng: <?= $totalFound ?> sinh viên</span>
-        </div>
-        <div class="card-body">
-            <?php if ($totalFound === 0): ?>
-                <div class="alert alert-warning mb-0" role="alert">
-                    Không tìm thấy sinh viên phù hợp với điều kiện đã chọn.
-                </div>
-            <?php else: ?>
-                <div class="table-responsive">
-                    <table class="table table-bordered table-striped table-hover mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>#</th>
-                                <th>Mã SV</th>
-                                <th>Họ và tên</th>
-                                <th>Giới tính</th>
-                                <th>Lớp</th>
-                                <th>Email</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($results as $index => $student): ?>
-                                <tr>
-                                    <td><?= $index + 1 ?></td>
-                                    <td><?= htmlspecialchars($student->id) ?></td>
-                                    <td><?= htmlspecialchars($student->fullname) ?></td>
-                                    <td><?= htmlspecialchars($student->gender) ?></td>
-                                    <td><?= htmlspecialchars($student->mclass) ?></td>
-                                    <td><?= htmlspecialchars($student->email) ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-            <?php endif; ?>
-        </div>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-semibold">Kết quả hiển thị</span>
+        <span class="badge bg-dark">Số lượng: <?= $totalFound ?> sinh viên</span>
     </div>
+
+    <?php if ($totalFound === 0): ?>
+        <div class="alert alert-warning" role="alert">
+            Không tìm thấy sinh viên phù hợp với điều kiện đã chọn.
+        </div>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã SV</th>
+                        <th>Họ tên</th>
+                        <th>Giới tính</th>
+                        <th>Năm sinh</th>
+                        <th>Lớp</th>
+                        <th>HTML</th>
+                        <th>CSS</th>
+                        <th>PHP</th>
+                        <th>Tổng điểm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($results as $student): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($student->id) ?></td>
+                            <td><?= htmlspecialchars($student->fullname) ?></td>
+                            <td><?= htmlspecialchars($student->gender) ?></td>
+                            <td><?= $student->birthYear ?></td>
+                            <td><?= htmlspecialchars($student->mclass) ?></td>
+                            <td><?= $student->html ?></td>
+                            <td><?= $student->css ?></td>
+                            <td><?= $student->php ?></td>
+                            <td class="fw-bold"><?= $student->getTotal() ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php
